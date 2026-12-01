@@ -1,1 +1,51 @@
-<!doctype html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Admin · Bijli Hisaab</title><link rel="stylesheet" href="/css/app.css"></head><body><div th:replace="~{fragments :: nav}"></div><main class="wrap"><span class="eyebrow">ADMINISTRATION</span><h1>Admin dashboard</h1><p class="sub">Publish unverified schedules for users. Use clear source notes; demo data is never official.</p><section class="card formcard"><h2>Add a schedule</h2><form method="post" th:action="@{/admin/schedules}" class="gridform"><label>Area / schedule name<input name="title" required placeholder="Area · feeder"></label><label>Source and note<input name="detail" placeholder="Source · verification status"></label><label>Outage starts<input name="startsAt" type="datetime-local" required></label><label>Outage ends<input name="endsAt" type="datetime-local" required></label><button class="primary">Publish schedule</button></form></section><div class="section-title"><div><h2>Registered users</h2><p th:text="${#lists.size(users)} + ' accounts'">0 accounts</p></div></div><section class="card table-wrap"><table><thead><tr><th>Username</th><th>Role</th></tr></thead><tbody><tr th:each="user : ${users}"><td th:text="${user.username}"></td><td th:text="${user.role}"></td></tr></tbody></table></section></main></body></html>
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Admin · Bijli Hisaab</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+
+<body>
+    <div th:replace="~{fragments :: nav}"></div>
+    <main class="wrap"><span class="eyebrow">ADMINISTRATION</span>
+        <h1>Admin dashboard</h1>
+        <p class="sub">Publish unverified schedules for users. Use clear source notes; demo data is never official.</p>
+        <section class="card formcard">
+            <h2>Add a schedule</h2>
+            <form method="post" th:action="@{/admin/schedules}" class="gridform"><label>Area / schedule name<input
+                        name="title" required placeholder="Area · feeder"></label><label>Source and note<input
+                        name="detail" placeholder="Source · verification status"></label><label>Outage starts<input
+                        name="startsAt" type="datetime-local" required></label><label>Outage ends<input name="endsAt"
+                        type="datetime-local" required></label><button class="primary">Publish schedule</button></form>
+        </section>
+        <div class="section-title">
+            <div>
+                <h2>Registered users</h2>
+                <p th:text="${#lists.size(users)} + ' accounts'">0 accounts</p>
+            </div>
+        </div>
+        <section class="card table-wrap">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user : ${users}">
+                            <td th:text="${user.username}"></td>
+                            <td th:text="${user.role}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

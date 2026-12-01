@@ -1,1 +1,81 @@
-<!doctype html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Dashboard · Bijli Hisaab</title><link rel="stylesheet" href="/css/app.css"></head><body><div th:replace="~{fragments :: nav}"></div><main class="wrap"><div class="welcome"><div><span class="eyebrow">YOUR POWER PLANNER</span><h1>Good day, <span th:text="${name}">friend</span></h1><p>Make the most of your electricity availability.</p></div><a class="primary" href="/planner">＋ Plan activity</a></div><div class="banner"><span class="pulse"></span><div><b>Demo schedules are illustrative</b><br><span>Check with your local utility for official timings.</span></div><span class="tag">DEMO DATA</span></div><section class="stats"><article class="card stat"><span>Next sample outage</span><strong th:text="${#lists.isEmpty(items) ? 'No outage listed' : 'See schedule'}">See schedule</strong><a href="/schedules">View schedule →</a></article><article class="card stat"><span>Your planned items</span><strong th:text="${#lists.size(items)}">0</strong><a href="/planner">Open planner →</a></article><article class="card stat"><span>Power log</span><strong>Ready</strong><a href="/ledger">Record an outage →</a></article></section><div class="section-title"><div><h2>Your day</h2><p>Activities and devices you have planned</p></div><a href="/planner">View all →</a></div><section class="card table-wrap"><table><thead><tr><th>Plan</th><th>Type</th><th>When</th><th>Status</th></tr></thead><tbody><tr th:each="item : ${items}"><td><b th:text="${item.title}"></b><small th:text="${item.detail}"></small></td><td th:text="${item.type}"></td><td th:text="${item.startsAt == null ? 'Not scheduled' : #temporals.format(item.startsAt,'EEE, dd MMM · HH:mm')}"></td><td><span class="tag" th:text="${item.status}"></span></td></tr><tr th:if="${#lists.isEmpty(items)}"><td colspan="4" class="empty">Nothing planned yet. Add your first activity to get started.</td></tr></tbody></table></section></main></body></html>
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard · Bijli Hisaab</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+
+<body>
+    <div th:replace="~{fragments :: nav}"></div>
+    <main class="wrap">
+        <div class="welcome">
+            <div><span class="eyebrow">YOUR POWER PLANNER</span>
+                <h1>Good day, <span th:text="${name}">friend</span></h1>
+                <p>Make the most of your electricity availability.</p>
+            </div><a class="primary" href="/planner">＋ Plan activity</a>
+        </div>
+        <div class="banner"><span class="pulse" aria-hidden="true"></span>
+            <div><b>Demo schedules are illustrative</b><br><span>Check with your local utility for official
+                    timings.</span></div><span class="tag orange">DEMO DATA</span>
+        </div>
+        <section class="stats">
+            <article class="card stat hero"><span>Next sample outage</span><strong
+                    th:text="${#lists.isEmpty(items) ? 'No outage listed' : 'See schedule'}">See schedule</strong><a
+                    href="/schedules">View schedule →</a></article>
+            <article class="card stat"><span>Your planned items</span><strong
+                    th:text="${#lists.size(items)}">0</strong><a href="/planner">Open planner →</a></article>
+            <article class="card stat"><span>Power log</span><strong>Ready</strong><a href="/ledger">Record an outage
+                    →</a></article>
+        </section>
+        <section class="card quick-log">
+            <h2>Quick power log</h2>
+            <p class="sub">Record when power goes off or returns.</p>
+            <div class="actions">
+                <form method="post" th:action="@{/outage/off}"><button class="poweroff" type="submit">● Power
+                        OFF</button></form>
+                <form method="post" th:action="@{/outage/on}"><button class="poweron" type="submit">● Power ON</button>
+                </form>
+            </div>
+        </section>
+        <div class="section-title">
+            <div>
+                <h2>Recent activities</h2>
+                <p>Activities and devices you have planned</p>
+            </div><input class="search" type="search" id="activity-search" placeholder="Search your items"
+                aria-label="Search recent activities">
+        </div>
+        <section class="card table-wrap">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Plan</th>
+                            <th>Type</th>
+                            <th>When</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activity-rows">
+                        <tr th:each="item : ${items}" class="activity-row">
+                            <td><b th:text="${item.title}"></b><small th:text="${item.detail}"></small></td>
+                            <td th:text="${item.type}"></td>
+                            <td
+                                th:text="${item.startsAt == null ? 'Not scheduled' : #temporals.format(item.startsAt,'EEE, dd MMM · HH:mm')}">
+                            </td>
+                            <td><span class="tag success" th:text="${item.status}"></span></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(items)}">
+                            <td colspan="4" class="empty">Nothing planned yet. Add your first activity to get started.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

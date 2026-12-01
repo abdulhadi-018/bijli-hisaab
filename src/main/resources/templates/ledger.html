@@ -1,1 +1,57 @@
-<!doctype html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Outage ledger · Bijli Hisaab</title><link rel="stylesheet" href="/css/app.css"></head><body><div th:replace="~{fragments :: nav}"></div><main class="wrap"><span class="eyebrow">YOUR PERSONAL RECORD</span><h1>Bijli Hisaab outage ledger</h1><p class="sub">Record observed power changes. These reports are personal observations, not official utility records.</p><section class="card formcard"><h2>Quick power log</h2><p>Tap when your electricity goes off or returns. The app records the time.</p><div class="actions"><form method="post" th:action="@{/outage/off}"><button class="poweroff">● Power OFF</button></form><form method="post" th:action="@{/outage/on}"><button class="poweron">● Power ON</button></form></div></section><div class="section-title"><div><h2>Outage history</h2><p>Review your recorded observations.</p></div></div><section class="card table-wrap"><table><thead><tr><th>Event</th><th>Recorded at</th><th>Note</th></tr></thead><tbody><tr th:each="item : ${items}"><td th:text="${item.title}"></td><td th:text="${#temporals.format(item.startsAt,'dd MMM yyyy · HH:mm:ss')}"></td><td th:text="${item.detail}"></td></tr><tr th:if="${#lists.isEmpty(items)}"><td colspan="3" class="empty">No power events recorded yet.</td></tr></tbody></table></section></main></body></html>
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Outage ledger · Bijli Hisaab</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+
+<body>
+    <div th:replace="~{fragments :: nav}"></div>
+    <main class="wrap"><span class="eyebrow">YOUR PERSONAL RECORD</span>
+        <h1>Bijli Hisaab outage ledger</h1>
+        <p class="sub">Record observed power changes. These reports are personal observations, not official utility
+            records.</p>
+        <section class="card formcard">
+            <h2>Quick power log</h2>
+            <p>Tap when your electricity goes off or returns. The app records the time.</p>
+            <div class="actions">
+                <form method="post" th:action="@{/outage/off}"><button class="poweroff">● Power OFF</button></form>
+                <form method="post" th:action="@{/outage/on}"><button class="poweron">● Power ON</button></form>
+            </div>
+        </section>
+        <div class="section-title">
+            <div>
+                <h2>Outage history</h2>
+                <p>Review your recorded observations.</p>
+            </div>
+        </div>
+        <section class="card table-wrap">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Recorded at</th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${items}">
+                            <td th:text="${item.title}"></td>
+                            <td th:text="${#temporals.format(item.startsAt,'dd MMM yyyy · HH:mm:ss')}"></td>
+                            <td th:text="${item.detail}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(items)}">
+                            <td colspan="3" class="empty">No power events recorded yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

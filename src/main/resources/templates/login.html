@@ -1,1 +1,25 @@
-<!doctype html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Sign in · Bijli Hisaab</title><link rel="stylesheet" href="/css/app.css"></head><body class="auth"><main class="authbox"><a class="brand" href="/">⚡ Bijli Hisaab</a><h1>Welcome back</h1><p>Plan your day around the power schedule.</p><div class="notice" th:if="${message}" th:text="${message}"></div><div class="error" th:if="${param.error}">Username or password is incorrect.</div><form method="post" th:action="@{/login}"><label>Username<input name="username" required autofocus></label><label>Password<input type="password" name="password" required></label><button class="primary wide">Sign in</button></form><p>New here? <a href="/register">Create an account</a></p><small>Demo: student / BijliUser21!</small></main></body></html>
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Sign in · Bijli Hisaab</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+
+<body class="auth">
+    <main class="authbox"><a class="brand" href="/"><span class="brandmark" aria-hidden="true">ϟ</span><span>Bijli
+                Hisaab</span></a>
+        <h1>Welcome back</h1>
+        <p>Plan your day around the power schedule.</p>
+        <div class="notice" th:if="${message}" th:text="${message}"></div>
+        <div class="error" th:if="${param.error}">Username or password is incorrect.</div>
+        <form method="post" th:action="@{/login}"><label>Username<input name="username" required
+                    autofocus></label><label>Password<input type="password" name="password" required></label><button
+                class="primary wide">Sign in</button></form>
+        <p>New here? <a href="/register">Create an account</a></p><small>Demo: student / BijliUser21!</small>
+    </main>
+</body>
+
+</html>
