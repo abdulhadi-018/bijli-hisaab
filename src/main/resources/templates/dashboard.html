@@ -11,6 +11,7 @@
 <body>
     <div th:replace="~{fragments :: nav}"></div>
     <main class="wrap">
+        <div th:replace="~{fragments :: messages}"></div>
         <div class="welcome">
             <div><span class="eyebrow">YOUR POWER PLANNER</span>
                 <h1>Good day, <span th:text="${name}">friend</span></h1>
@@ -23,7 +24,9 @@
         </div>
         <section class="stats">
             <article class="card stat hero"><span>Next sample outage</span><strong
-                    th:text="${#lists.isEmpty(items) ? 'No outage listed' : 'See schedule'}">See schedule</strong><a
+                    th:text="${nextSchedule == null ? 'No outage listed' : nextSchedule.title}">No outage listed</strong>
+                <small th:if="${nextSchedule != null}"
+                    th:text="${#temporals.format(nextSchedule.startsAt,'EEE, dd MMM · HH:mm')}">Schedule start</small><a
                     href="/schedules">View schedule →</a></article>
             <article class="card stat"><span>Your planned items</span><strong
                     th:text="${#lists.size(items)}">0</strong><a href="/planner">Open planner →</a></article>

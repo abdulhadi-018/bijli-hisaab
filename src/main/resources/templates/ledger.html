@@ -10,7 +10,9 @@
 
 <body>
     <div th:replace="~{fragments :: nav}"></div>
-    <main class="wrap"><span class="eyebrow">YOUR PERSONAL RECORD</span>
+    <main class="wrap">
+        <div th:replace="~{fragments :: messages}"></div>
+        <span class="eyebrow">YOUR PERSONAL RECORD</span>
         <h1>Bijli Hisaab outage ledger</h1>
         <p class="sub">Record observed power changes. These reports are personal observations, not official utility
             records.</p>

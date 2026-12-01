@@ -10,7 +10,9 @@
 
 <body>
     <div th:replace="~{fragments :: nav}"></div>
-    <main class="wrap"><span class="eyebrow">MAKE A PLAN</span>
+    <main class="wrap">
+        <div th:replace="~{fragments :: messages}"></div>
+        <span class="eyebrow">MAKE A PLAN</span>
         <h1 th:text="${kind == 'Device' ? 'Your devices' : 'Activity planner'}">Activity planner</h1>
         <p class="sub">Organize study, work, household jobs, and charging.</p>
         <section class="card formcard">

@@ -8,8 +8,9 @@ Bijli Hisaab is a Software Engineering semester project at Salim Habib Universit
 - Activity planner to add and delete activities.
 - Device list to add devices.
 - Outage ledger to record separate Power OFF and Power ON timestamps.
-- Schedules view for published schedule entries.
-- Admin tools to publish schedules and view the user list.
+- Dashboard shows the next upcoming sample outage and counts only activities and devices in personal plans.
+- Schedules view lists schedules that have not ended; schedule information remains demo or admin-entered data.
+- Admin tools to publish and delete schedules, and view the registered user list.
 
 ## Technology stack
 
@@ -17,7 +18,7 @@ Bijli Hisaab is a Software Engineering semester project at Salim Habib Universit
 | --- | --- |
 | Language and runtime | Java 21 |
 | Application framework | Spring Boot 3.4.5, Spring MVC, Spring Security |
-| Views | Thymeleaf, HTML, CSS, JavaScript |
+| Views | Thymeleaf, Thymeleaf Spring Security extras, HTML, CSS, JavaScript |
 | Persistence | Spring Data JPA, Hibernate, H2 file database |
 | Build | Maven, included Windows Maven bootstrap wrapper |
 
@@ -31,7 +32,7 @@ bijli-hisaab/
 │   ├── static/css/                     Stylesheets
 │   ├── static/js/                      Browser-side JavaScript
 │   └── application.properties          Spring and H2 configuration
-├── src/test/java/                      Application context test
+├── src/test/java/                      Application context and MockMvc tests
 ├── data/.gitkeep                       Placeholder for the local H2 database directory
 ├── mvnw.cmd                            Windows Maven bootstrap wrapper
 ├── mvnw                                Unix launcher (uses installed Maven)
@@ -64,6 +65,16 @@ The H2 file database is stored at `data/bijli-hisaab.mv.db`. Hibernate manages t
 - `planner_item` — planner records. Its `type` column distinguishes `Activity`, `Device`, `Schedule`, and `Outage` records.
 
 The local `data/` database is ignored by Git; `data/.gitkeep` preserves the empty directory in the project.
+
+## Tests
+
+Run the test suite on Windows with:
+
+```bat
+mvnw.cmd test
+```
+
+The 11 MockMvc tests cover application startup and CSRF rendering, unauthenticated dashboard redirects, role-based admin access and navigation, upcoming schedule selection and Activity/Device dashboard counts, rejection of Schedule creation through the user items endpoint, Activity-only planner results, duplicate registration feedback, schedule-only admin deletion, and filtering ended schedules. Tests use an in-memory H2 database with unique test records, so they do not depend on or alter the local `data/` database.
 
 ## Limitations and future work
 

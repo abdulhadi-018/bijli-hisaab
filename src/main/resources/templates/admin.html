@@ -10,7 +10,9 @@
 
 <body>
     <div th:replace="~{fragments :: nav}"></div>
-    <main class="wrap"><span class="eyebrow">ADMINISTRATION</span>
+    <main class="wrap">
+        <div th:replace="~{fragments :: messages}"></div>
+        <span class="eyebrow">ADMINISTRATION</span>
         <h1>Admin dashboard</h1>
         <p class="sub">Publish unverified schedules for users. Use clear source notes; demo data is never official.</p>
         <section class="card formcard">
@@ -20,6 +22,30 @@
                         name="detail" placeholder="Source · verification status"></label><label>Outage starts<input
                         name="startsAt" type="datetime-local" required></label><label>Outage ends<input name="endsAt"
                         type="datetime-local" required></label><button class="primary">Publish schedule</button></form>
+        </section>
+        <div class="section-title">
+            <div>
+                <h2>Published schedules</h2>
+                <p>Remove schedules that should no longer be listed.</p>
+            </div>
+        </div>
+        <section class="card table-wrap">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr><th>Schedule</th><th>Power off</th><th>Power on</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${items}">
+                            <td th:text="${item.title}"></td>
+                            <td th:text="${item.startsAt == null ? '—' : #temporals.format(item.startsAt,'dd MMM yyyy · HH:mm')}"></td>
+                            <td th:text="${item.endsAt == null ? '—' : #temporals.format(item.endsAt,'dd MMM yyyy · HH:mm')}"></td>
+                            <td><form method="post" th:action="@{'/admin/schedules/' + ${item.id} + '/delete'}"><button class="danger-link" type="submit">Delete</button></form></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(items)}"><td colspan="4" class="empty">No schedules published.</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
         <div class="section-title">
             <div>

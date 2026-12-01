@@ -1,5 +1,5 @@
 <!doctype html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <body>
     <header th:fragment="nav" class="top"><a class="brand" href="/dashboard"><span class="brandmark"
@@ -10,8 +10,8 @@
             <a href="/planner">Activities</a>
             <a href="/devices">Devices</a>
             <a href="/ledger">Outage ledger</a>
-            <a href="/admin">Admin</a></nav>
-        <div class="top-tools"><span class="username" th:text="${name == null ? 'Account' : name}">User</span><time
+            <a href="/admin" sec:authorize="hasRole('ADMIN')">Admin</a></nav>
+        <div class="top-tools"><span class="username" sec:authentication="name">User</span><time
                 class="clock" id="live-clock" aria-label="Local time"></time>
             <form method="post" th:action="@{/logout}"><button class="link" type="submit">Sign out</button></form>
         </div>
@@ -19,6 +19,10 @@
         <div class="loadbar"></div>
         <script src="/js/app.js" defer></script>
     </header>
+<div th:fragment="messages" class="flash-messages">
+    <div class="notice" th:if="${message}" th:text="${message}"></div>
+    <div class="error" th:if="${error}" th:text="${error}"></div>
+</div>
 </body>
 
 </html>
