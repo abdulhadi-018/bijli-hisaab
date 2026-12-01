@@ -9,34 +9,34 @@ echo ================================================
 echo.
 
 if not exist "pom.xml" (
-  echo ERROR: pom.xml was not found.
-  echo Extract the ZIP first, then run this file from the project folder.
+  echo ERROR: pom.xml was not found. Extract the project and run this file from its folder.
   pause
   exit /b 1
 )
 
 where java >nul 2>nul
 if errorlevel 1 (
-  echo ERROR: Java is not available on PATH. Install JDK 21 or newer.
+  echo ERROR: Java is not available on PATH. Install a Java 21 JDK.
   pause
   exit /b 1
 )
 
-where mvn >nul 2>nul
+java -version 2>&1 | findstr /R /C:"21\." >nul
 if errorlevel 1 (
-  echo ERROR: Maven is not available on PATH. Open a new terminal after installing Maven.
+  echo ERROR: Java 21 is required. Check that Java 21 is first on PATH.
+  java -version
   pause
   exit /b 1
 )
 
 echo Starting from: %CD%
 echo Wait for "Tomcat started on port 8080", then open http://localhost:8080
-echo Keep this window open while using Bijli Hisaab.
-echo Press Ctrl+C here to stop the app.
+echo Keep this window open while using Bijli Hisaab. Press Ctrl+C to stop.
 echo.
-call mvn clean spring-boot:run
+call "%~dp0mvnw.cmd" spring-boot:run
 set "APP_EXIT=%ERRORLEVEL%"
 echo.
 if not "%APP_EXIT%"=="0" echo The application stopped with an error. Review the messages above.
 pause
 exit /b %APP_EXIT%
+

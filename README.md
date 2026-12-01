@@ -1,60 +1,79 @@
 # Bijli Hisaab — Load Shedding Planner
 
-Semester project MVP for Software Engineering, 3rd semester, Salim Habib University.
+Bijli Hisaab is a Software Engineering semester project at Salim Habib University. It gives users a local planner to organize activities around power availability, record outage observations, and view sample schedules. It addresses the difficulty of keeping personal plans, device information, and power outage notes together when electricity availability is unpredictable. Schedule entries are demonstration data only and are not official utility schedules.
 
-**Course:** Software Engineering · **Instructor:** Sir Umer Mehmood  
-**Team:** Saqib Khan Niazi (F25CSC111), Abdul Hadi (F25CSC094), Noshad Ahmad Sarfaraz (F25CSC050)
+## Features
 
-This project was created from the detailed specification supplied in chat. The referenced original proposal PDF was not attached, so this build could not be cross-checked against that document.
+- Register, log in, and log out; passwords are stored using BCrypt.
+- Activity planner to add and delete activities.
+- Device list to add devices.
+- Outage ledger to record separate Power OFF and Power ON timestamps.
+- Schedules view for published schedule entries.
+- Admin tools to publish schedules and view the user list.
 
-## What works
+## Technology stack
 
-- Spring Security login, logout, registration and BCrypt password hashing.
-- Persistent local H2 database for accounts, schedules, plans, devices and outage observations.
-- Dashboard, demo schedule listing, activity planner, device list and personal outage ledger.
-- Admin-only schedule publishing and registered account listing.
-- Responsive custom interface with clear labeling that sample schedules are not official or live utility information.
-- Maven project targeting Java 21.
+| Area | Technology |
+| --- | --- |
+| Language and runtime | Java 21 |
+| Application framework | Spring Boot 3.4.5, Spring MVC, Spring Security |
+| Views | Thymeleaf, HTML, CSS, JavaScript |
+| Persistence | Spring Data JPA, Hibernate, H2 file database |
+| Build | Maven, included Windows Maven bootstrap wrapper |
 
-## Simplified for this MVP
+## Project structure
 
-The app records each Power OFF / Power ON as a personal timestamp. Pairing events into outage intervals, calculating extra outage duration against a schedule, verification workflow, area and feeder catalogs, notifications/reminders, charging-window recommendations, conflict detection, and analytics are future improvements. Schedule records display as demo/unverified. The app does not control appliances or connect to K-Electric or another utility. No external service or API key is used.
+```text
+bijli-hisaab/
+├── src/main/java/pk/edu/shu/bijli/     Application, domain entities, repositories, security, seed data, and web controller
+├── src/main/resources/
+│   ├── templates/                      Thymeleaf pages
+│   ├── static/css/                     Stylesheets
+│   ├── static/js/                      Browser-side JavaScript
+│   └── application.properties          Spring and H2 configuration
+├── src/test/java/                      Application context test
+├── data/.gitkeep                       Placeholder for the local H2 database directory
+├── mvnw.cmd                            Windows Maven bootstrap wrapper
+├── mvnw                                Unix launcher (uses installed Maven)
+├── Start_Bijli_Hisaab.bat              Windows one-click launcher
+└── pom.xml                             Maven project and dependency configuration
+```
 
 ## Run on Windows
 
-1. Install a Java 21 JDK and Visual Studio Code.
-2. Extract/open this project folder in VS Code. Install the **Extension Pack for Java**.
-3. In the VS Code terminal, run `mvnw.cmd spring-boot:run`. On first run, the included wrapper bootstraps Apache Maven 3.9.9 into your user `.m2` folder; an internet connection is required for Maven and dependencies.
-4. Open [http://localhost:8080](http://localhost:8080).
-5. Demo user: `student` / `BijliUser21!`. Admin: `admin` / `BijliAdmin21!`.
-6. Use Activities to add a plan, Devices to add a device, Outage Ledger to record power events, and Schedules to view sample entries. Admin users can publish schedules at `/admin`.
-7. Stop the app with Ctrl+C. Restart using the same command. H2 data is stored under `data/` beside the project and is excluded from Git.
+Install a Java 21 JDK and ensure `java` is available on `PATH`. From the project folder, run this single command:
 
-Alternative if Maven is installed: `mvn spring-boot:run`.
+```bat
+mvnw.cmd spring-boot:run
+```
 
-### One-click start
+On first use, the included Windows wrapper downloads Apache Maven 3.9.9; Maven then resolves the project dependencies. An internet connection is needed for these downloads. Alternatively, double-click `Start_Bijli_Hisaab.bat`, which checks for Java 21 and runs the same wrapper command. When the server starts, open [http://localhost:8080](http://localhost:8080). Stop it with Ctrl+C in the terminal.
 
-After extracting the ZIP, double-click `Start_Bijli_Hisaab.bat` in the project root. It checks that Java and Maven are on PATH, starts the app, and prints the local URL. Keep the terminal window open while using the app; press Ctrl+C in that window to stop it.
+Demo accounts:
+
+| Role | Username | Password |
+| --- | --- | --- |
+| Student | `student` | `BijliUser21!` |
+| Admin | `admin` | `BijliAdmin21!` |
 
 ## Database
 
-H2 file database URL: `jdbc:h2:file:./data/bijli-hisaab`. Hibernate creates/updates the MVP schema automatically. Never commit the local `data/` directory.
+The H2 file database is stored at `data/bijli-hisaab.mv.db`. Hibernate manages two tables:
 
-## Tests
+- `app_users` — user accounts, password hashes, and roles.
+- `planner_item` — planner records. Its `type` column distinguishes `Activity`, `Device`, `Schedule`, and `Outage` records.
 
-Run `mvnw.cmd test` on Windows (or `mvn test` with installed Maven). The included Spring Boot test verifies that the application context starts. The environment used to generate this project had Java 21 but no installed Maven; the build and test suite were therefore not executed here.
+The local `data/` database is ignored by Git; `data/.gitkeep` preserves the empty directory in the project.
 
-## GitHub
+## Limitations and future work
 
-Create an empty repository on GitHub, then from this folder:
+Power OFF and Power ON events are stored as separate observations; outage interval pairing and duration calculations are not implemented. Future work could add notifications, analytics, record editing, and real utility data integration. Published and seeded schedules are demo data, not official utility information.
 
-```text
-git init
-git add .
-git commit -m "Initial Bijli Hisaab project"
-git branch -M main
-git remote add origin YOUR_GITHUB_REPOSITORY_URL
-git push -u origin main
-```
+## Team and course
 
-Do not add the `data/` folder or real personal data. Change demo credentials before any shared deployment. This is an educational local MVP, not a production service.
+**Course:** Software Engineering, Salim Habib University  
+**Instructor:** Sir Umer Mehmood
+
+- Saqib Khan Niazi (F25CSC111)
+- Abdul Hadi (F25CSC094)
+- Noshad Ahmad Sarfaraz (F25CSC050)
