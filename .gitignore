@@ -1,0 +1,9 @@
+target/
+data/*
+!data/.gitkeep
+*.mv.db
+*.trace.db
+.idea/
+.vscode/
+*.iml
+.DS_Store
